@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NEXORA
 
-## Getting Started
+NEXORA is a full-stack e-commerce foundation for a Tunisian tech retailer. It uses Next.js 14, TypeScript, Tailwind CSS, Prisma 5, PostgreSQL, Zustand, TanStack Query, and a Gemini-backed AI concierge route with a graceful fallback when the Gemini key has no active quota.
 
-First, run the development server:
+## What is included
+
+- Storefront routes: `/`, `/products`, `/products/[slug]`, `/cart`, `/checkout`, `/wishlist`, `/compare`, `/account`, `/admin`
+- Clean layering:
+  - Backend: domain -> application -> infrastructure -> presentation/controller
+  - Frontend: page/view -> view-model hooks -> client state stores
+- Prisma schema for the requested commerce domain with 24+ related models
+- API-backed seed ingestion using DummyJSON and Fake Store API
+- Local PostgreSQL setup scripts and demo seed users
+- Gemini chat endpoint at `/api/ai/chat`
+- Three generated ad creatives in `public/ads`
+
+## Local run
 
 ```bash
+npm install
+npm run db:setup
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo credentials
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Admin: `admin@nexora.tn` / `Admin1234!`
+- Customer: `customer@nexora.tn` / `Customer1234!`
 
-## Learn More
+## Data sources
 
-To learn more about Next.js, take a look at the following resources:
+- DummyJSON: category product feeds and images
+- Fake Store API: electronics feed and images
+- Gemini API: conversational product support
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The Gemini key is wired from your other project into local env files, but the current key is quota-limited right now, so the assistant route falls back cleanly instead of failing.
+- The current build is a strong production-style foundation with real architecture, seeded catalog data, and runnable routes. Stripe, Cloudinary mirroring, Redis persistence, Resend delivery, and deeper admin CRUD are scaffold-ready through the env surface but still need live service credentials to complete end-to-end.
